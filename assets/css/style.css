@@ -117,3 +117,15 @@ body{font-size:1rem}
   .section-heading h2{font-size:38px}
   .footer-column>a,.footer-connect p{font-size:13px}
 }
+
+
+:root{--paper:#f5f0e6}
+body{background:#f5f0e6}
+.site-header{background:rgba(245,240,230,.96)}
+.mobile-menu{background:#f5f0e6}
+.product-card{background:#f5f0e6;border-color:#e7dfd2}
+.site-footer{background:#fff}
+@media(max-width:760px){
+  .site-header{position:relative;top:auto}
+  .mobile-menu{top:102px}
+}
