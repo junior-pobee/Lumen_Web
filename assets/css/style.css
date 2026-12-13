@@ -182,3 +182,14 @@ body{background:#f5f0e6}
 .product-card{flex:0 0 clamp(320px,42vw,480px);scroll-snap-align:start}
 @media(max-width:760px){.product-grid{gap:14px;padding-bottom:16px}.product-card{flex-basis:clamp(270px,84vw,390px)}}
 @media(prefers-reduced-motion:reduce){.product-grid{scroll-behavior:auto}}
+
+.product-scroll-indicator{display:flex;align-items:center;gap:14px;margin:5px 2px 20px;color:#536052;font-size:12px;letter-spacing:.045em}
+.scroll-indicator-label{font-weight:600;white-space:nowrap}
+.scroll-indicator-track{position:relative;display:block;flex:1;height:3px;overflow:hidden;border-radius:20px;background:#dfd8ca;box-shadow:0 0 0 1px rgba(104,119,96,.08)}
+.scroll-indicator-progress{display:block;width:100%;height:100%;border-radius:20px;background:linear-gradient(90deg,#84977a,#c0ce9d,#84977a);transform:scaleX(.035);transform-origin:left center;transition:transform .25s ease;box-shadow:0 0 9px rgba(113,145,93,.55)}
+.product-scroll-indicator:not(.is-paused) .scroll-indicator-progress{animation:productProgressGlow 1.8s ease-in-out infinite}
+.scroll-indicator-hint{white-space:nowrap;color:#7c8176;font-size:11px}
+.product-scroll-indicator.is-at-end .scroll-indicator-progress{box-shadow:0 0 13px rgba(113,145,93,.8)}
+@keyframes productProgressGlow{0%,100%{filter:brightness(.9);box-shadow:0 0 5px rgba(113,145,93,.35)}50%{filter:brightness(1.25);box-shadow:0 0 13px rgba(113,145,93,.8)}}
+@media(max-width:520px){.product-scroll-indicator{gap:9px;font-size:11px}.scroll-indicator-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.product-scroll-indicator .scroll-indicator-progress{animation:none!important;transition:none}}
