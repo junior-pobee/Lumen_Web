@@ -127,5 +127,5 @@ body{background:#f5f0e6}
 .site-footer{background:#fff}
 @media(max-width:760px){
   .site-header{position:relative;top:auto}
-  .mobile-menu{top:102px}
+  .mobile-menu{position:absolute;top:102px}
 }
