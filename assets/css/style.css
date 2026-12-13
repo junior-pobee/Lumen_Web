@@ -46,7 +46,7 @@
 .closing-content p{font-size:16px}
 .footer-brand-column>p,.footer-email{font-size:14px}
 .footer-column h4{font-size:13px}
-.footer-column>a,.footer-connect p{font-size:13px}
+.footer-column>a,.footer-connect p{font-size:14px}
 .footer-bottom{font-size:12px}
 }
 
@@ -76,10 +76,10 @@ body{font-size:1rem}
 .journal-card p{font-size:clamp(14px,.45vw + 11px,16px)}
 .journal-arrow{font-size:clamp(12px,.3vw + 10px,15px)}
 .closing-content p{font-size:clamp(15px,.65vw + 11px,18px)}
-.footer-brand-column>p,.footer-email{font-size:clamp(14px,.45vw + 11px,16px)}
-.footer-column h4{font-size:clamp(13px,.35vw + 10px,15px)}
-.footer-column>a,.footer-connect p{font-size:clamp(13px,.4vw + 10px,15px)}
-.footer-bottom{font-size:clamp(12px,.35vw + 10px,14px)}
+.footer-brand-column>p,.footer-email{font-size:clamp(16px,.55vw + 12px,18px)}
+.footer-column h4{font-size:clamp(14px,.4vw + 11px,16px)}
+.footer-column>a,.footer-connect p{font-size:clamp(15px,.45vw + 11px,17px)}
+.footer-bottom{font-size:clamp(13px,.4vw + 11px,15px)}
 @media(max-width:760px){
   .announcement{font-size:clamp(12px,3.2vw,14px)}
   .hero{padding-top:clamp(76px,12vw,100px)}
@@ -105,10 +105,10 @@ body{font-size:1rem}
   .journal-card p{font-size:clamp(14px,3.6vw,16px)}
   .closing-content h2{font-size:clamp(40px,9vw,57px)}
   .closing-content p{font-size:clamp(15px,3.7vw,17px)}
-  .footer-brand-column>p,.footer-email{font-size:clamp(14px,3.5vw,16px)}
-  .footer-column h4{font-size:clamp(13px,3.2vw,15px)}
-  .footer-column>a,.footer-connect p{font-size:clamp(13px,3.4vw,15px)}
-  .footer-bottom{font-size:clamp(11px,2.9vw,13px)}
+  .footer-brand-column>p,.footer-email{font-size:clamp(15px,3.8vw,18px)}
+  .footer-column h4{font-size:clamp(14px,3.5vw,16px)}
+  .footer-column>a,.footer-connect p{font-size:clamp(15px,3.8vw,17px)}
+  .footer-bottom{font-size:clamp(12px,3.2vw,15px)}
 }
 @media(max-width:380px){
   .hero h1{font-size:clamp(45px,12vw,50px)}
@@ -132,4 +132,4 @@ body{background:#f5f0e6}
 }
 
 .footer-contact-link{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}.contact-mark-card{display:grid;place-items:center;box-sizing:border-box;background:#fff;border:1px solid #e2e6e2;box-shadow:0 1px 3px rgba(20,30,25,.08);border-radius:6px;flex-shrink:0}.contact-mark-card svg{display:block}.footer-contact-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.footer-contact-number{font-size:clamp(12px,.35vw + 10px,14px);font-weight:600;letter-spacing:.025em;color:#344238}.footer-github-link{display:inline-flex;align-items:center;gap:8px}.github-mark-card{width:23px;height:23px;flex:0 0 23px;display:grid;place-items:center;background:#fff;border:1px solid #e2e6e2;border-radius:5px;box-shadow:0 1px 3px rgba(20,30,25,.08)}.github-mark-card svg{width:16px;height:16px;display:block}.footer-github-arrow{padding-left:0!important}
-@media(max-width:760px){.footer-contact-number{font-size:13px;white-space:nowrap}.footer-column>a.footer-contact-link{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:max-content!important;max-width:100%!important;min-height:42px!important;white-space:normal!important;font-size:15px!important}.footer-column>a.footer-contact-link .contact-mark-card{display:grid!important;place-items:center!important;flex-shrink:0!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important;padding:0!important;border-radius:7px!important}.footer-column>a.footer-contact-link .contact-mark-card svg{display:block!important;width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;min-height:25px!important;max-height:25px!important;padding:0!important}.footer-column>a.footer-contact-link .footer-contact-copy{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;white-space:normal!important;min-width:0!important;line-height:1.25!important}.footer-column>a.footer-contact-link .footer-contact-number{display:block!important;font-size:12px!important;white-space:nowrap!important}.footer-column>a.footer-github-link{display:inline-flex!important;align-items:center!important;gap:9px!important;min-height:42px!important;font-size:15px!important}.footer-column>a.footer-github-link .github-mark-card{display:grid!important;place-items:center!important;box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important;padding:0!important;border-radius:7px!important}.footer-column>a.footer-github-link .github-mark-card svg{display:block!important;width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;min-height:25px!important;max-height:25px!important;padding:0!important}}
+@media(max-width:760px){.footer-contact-number{font-size:14px;white-space:nowrap}.footer-column>a.footer-contact-link{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:max-content!important;max-width:100%!important;min-height:42px!important;white-space:normal!important;font-size:15px!important}.footer-column>a.footer-contact-link .contact-mark-card{display:grid!important;place-items:center!important;flex-shrink:0!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important;padding:0!important;border-radius:7px!important}.footer-column>a.footer-contact-link .contact-mark-card svg{display:block!important;width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;min-height:25px!important;max-height:25px!important;padding:0!important}.footer-column>a.footer-contact-link .footer-contact-copy{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;white-space:normal!important;min-width:0!important;line-height:1.25!important}.footer-column>a.footer-contact-link .footer-contact-number{display:block!important;font-size:14px!important;white-space:nowrap!important}.footer-column>a.footer-github-link{display:inline-flex!important;align-items:center!important;gap:9px!important;min-height:42px!important;font-size:15px!important}.footer-column>a.footer-github-link .github-mark-card{display:grid!important;place-items:center!important;box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important;padding:0!important;border-radius:7px!important}.footer-column>a.footer-github-link .github-mark-card svg{display:block!important;width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;min-height:25px!important;max-height:25px!important;padding:0!important}}
