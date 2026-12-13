@@ -85,7 +85,7 @@ if(productRail&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       productRail.scrollTo({left:0,behavior:"smooth"});
       return;
     }
-    productRail.scrollTo({left:Math.min(nextCard.offsetLeft,maxScroll),behavior:"smooth"});
+    productRail.scrollTo({left:Math.min(nextCard.offsetLeft-productRail.offsetLeft,maxScroll),behavior:"smooth"});
   };
   autoScrollTimer=window.setInterval(moveRail,3200);
 }
