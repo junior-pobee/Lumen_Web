@@ -64,28 +64,49 @@ if(heroArt&&window.matchMedia("(hover: hover) and (pointer: fine)").matches&&!wi
 }
 
 const productRail=document.querySelector(".product-grid");
-if(productRail&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+const productIndicator=document.querySelector(".product-scroll-indicator");
+if(productRail){
+  const indicatorProgress=productIndicator?.querySelector(".scroll-indicator-progress");
   let resumeAt=0;
-  let autoScrollTimer=null;
-  const pauseAutoScroll=()=>{
+  let scrollTimer=null;
+  let interactionTimer=null;
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const updateProductProgress=()=>{
+    const maxScroll=Math.max(0,productRail.scrollWidth-productRail.clientWidth);
+    const progress=maxScroll>0?Math.min(1,productRail.scrollLeft/maxScroll):0;
+    productRail.style.setProperty("--rail-progress",String(progress));
+    if(indicatorProgress)indicatorProgress.style.transform="scaleX("+Math.max(.035,progress)+")";
+    if(productIndicator)productIndicator.classList.toggle("is-at-end",progress>=.985);
+  };
+  const pauseProductAutoScroll=()=>{
     resumeAt=Date.now()+2000;
+    if(productIndicator)productIndicator.classList.add("is-paused");
+    window.clearTimeout(interactionTimer);
+    interactionTimer=window.setTimeout(()=>{
+      if(productIndicator)productIndicator.classList.remove("is-paused");
+    },2000);
   };
   ["pointerdown","touchstart","wheel","keydown"].forEach(eventName=>{
-    productRail.addEventListener(eventName,pauseAutoScroll,{passive:true});
+    productRail.addEventListener(eventName,pauseProductAutoScroll,{passive:true});
   });
-  const moveRail=()=>{
-    if(Date.now()<resumeAt)return;
+  productRail.addEventListener("scroll",updateProductProgress,{passive:true});
+  window.addEventListener("resize",updateProductProgress);
+  const moveProductRail=()=>{
+    if(reducedMotion||Date.now()<resumeAt)return;
     const cards=Array.from(productRail.querySelectorAll(".product-card"));
     if(cards.length<2)return;
-    const maxScroll=productRail.scrollWidth-productRail.clientWidth;
+    const railBounds=productRail.getBoundingClientRect();
+    const nextCard=cards.find(card=>card.getBoundingClientRect().left>railBounds.left+18);
+    const maxScroll=Math.max(0,productRail.scrollWidth-productRail.clientWidth);
     if(maxScroll<=4)return;
-    const current=productRail.scrollLeft;
-    const nextCard=cards.find(card=>card.offsetLeft>current+8);
-    if(!nextCard||current>=maxScroll-8){
+    if(!nextCard||productRail.scrollLeft>=maxScroll-12){
       productRail.scrollTo({left:0,behavior:"smooth"});
       return;
     }
-    productRail.scrollTo({left:Math.min(nextCard.offsetLeft-productRail.offsetLeft,maxScroll),behavior:"smooth"});
+    const cardBounds=nextCard.getBoundingClientRect();
+    const target=productRail.scrollLeft+(cardBounds.left-railBounds.left);
+    productRail.scrollTo({left:Math.min(target,maxScroll),behavior:"smooth"});
   };
-  autoScrollTimer=window.setInterval(moveRail,3200);
+  updateProductProgress();
+  if(!reducedMotion)scrollTimer=window.setInterval(moveProductRail,2600);
 }
