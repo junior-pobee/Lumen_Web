@@ -33,20 +33,6 @@ if("IntersectionObserver" in window){
   revealTargets.forEach(element=>element.classList.add("is-visible"));
 }
 
-const productRail=document.querySelector(".product-grid");
-if(productRail){
-  productRail.setAttribute("tabindex","0");
-  productRail.setAttribute("aria-label","Lumen products. Scroll horizontally to explore.");
-  productRail.addEventListener("wheel",event=>{
-    if(Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
-    const maxScroll=productRail.scrollWidth-productRail.clientWidth;
-    const nextScroll=productRail.scrollLeft+event.deltaY;
-    if(maxScroll>0&&nextScroll>=0&&nextScroll<=maxScroll){
-      event.preventDefault();
-      productRail.scrollLeft=nextScroll;
-    }
-  },{passive:false});
-}
 const motionSections=document.querySelectorAll(".intro-section,.products-section,.innovation-section,.journal-section,.closing-section");
 motionSections.forEach(section=>section.classList.add("motion-ready"));
 if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
