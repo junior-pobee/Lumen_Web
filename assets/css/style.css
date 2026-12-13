@@ -132,4 +132,5 @@ body{background:#f5f0e6}
 }
 
 .footer-contact-link{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.footer-contact-number{font-size:clamp(12px,.35vw + 10px,14px);font-weight:600;letter-spacing:.025em;color:#344238}.footer-github-link{display:inline-flex;align-items:center;gap:8px}.github-mark-card{width:23px;height:23px;flex:0 0 23px;display:grid;place-items:center;background:#fff;border:1px solid #e2e6e2;border-radius:5px;box-shadow:0 1px 3px rgba(20,30,25,.08)}.github-mark-card svg{width:16px;height:16px;display:block}.footer-github-arrow{padding-left:0!important}
-@media(max-width:760px){.footer-contact-number{font-size:13px}.github-mark-card{width:22px;height:22px;flex-basis:22px}}
+@media(max-width:760px){.footer-contact-number{font-size:13px}.footer-github-link .github-mark-card{width:19px;height:19px;min-width:19px;flex:0 0 19px}.footer-github-link .github-mark-card svg{width:13px;height:13px;max-width:13px;max-height:13px}}
+@media(max-width:380px){.footer-github-link .github-mark-card{width:18px;height:18px;min-width:18px;flex-basis:18px}.footer-github-link .github-mark-card svg{width:12px;height:12px;max-width:12px;max-height:12px}}
