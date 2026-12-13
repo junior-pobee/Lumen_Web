@@ -133,3 +133,53 @@ body{background:#f5f0e6}
 
 .footer-contact-link{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}.contact-mark-card{display:grid;place-items:center;box-sizing:border-box;background:#fff;border:1px solid #e2e6e2;box-shadow:0 1px 3px rgba(20,30,25,.08);border-radius:6px;flex-shrink:0}.contact-mark-card svg{display:block}.footer-contact-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.footer-contact-number{font-size:clamp(12px,.35vw + 10px,14px);font-weight:600;letter-spacing:.025em;color:#344238}.footer-github-link{display:inline-flex;align-items:center;gap:8px}.github-mark-card{width:23px;height:23px;flex:0 0 23px;display:grid;place-items:center;background:#fff;border:1px solid #e2e6e2;border-radius:5px;box-shadow:0 1px 3px rgba(20,30,25,.08)}.github-mark-card svg{width:16px;height:16px;display:block}.footer-github-arrow{padding-left:0!important}
 @media(max-width:760px){.footer-contact-number{font-size:14px;white-space:nowrap}.footer-column>a.footer-contact-link{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:max-content!important;max-width:100%!important;min-height:42px!important;white-space:normal!important;font-size:15px!important}.footer-column>a.footer-contact-link .contact-mark-card{display:grid!important;place-items:center!important;flex-shrink:0!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important;padding:0!important;border-radius:7px!important}.footer-column>a.footer-contact-link .contact-mark-card svg{display:block!important;width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;min-height:25px!important;max-height:25px!important;padding:0!important}.footer-column>a.footer-contact-link .footer-contact-copy{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;white-space:normal!important;min-width:0!important;line-height:1.25!important}.footer-column>a.footer-contact-link .footer-contact-number{display:block!important;font-size:14px!important;white-space:nowrap!important}.footer-column>a.footer-github-link{display:inline-flex!important;align-items:center!important;gap:9px!important;min-height:42px!important;font-size:15px!important}.footer-column>a.footer-github-link .github-mark-card{display:grid!important;place-items:center!important;box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important;padding:0!important;border-radius:7px!important}.footer-column>a.footer-github-link .github-mark-card svg{display:block!important;width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;min-height:25px!important;max-height:25px!important;padding:0!important}}
+
+.hero-copy{animation:lumenHeroCopyIn 1s cubic-bezier(.2,.75,.25,1) both}
+.hero-art{translate:var(--hero-shift-x,0px) var(--hero-shift-y,0px);transition:translate .35s ease-out}
+.orbit-one{animation:lumenOrbitOne 34s linear infinite}
+.orbit-two{animation:lumenOrbitTwo 42s linear infinite}
+.orbit-three{animation:lumenOrbitThree 50s linear infinite}
+.orbit-core{animation:lumenCoreFloat 7s ease-in-out infinite}
+.orbit-spark{animation:lumenSparkPulse 4s ease-in-out infinite}
+.spark-two{animation-delay:1.4s}
+@keyframes lumenHeroCopyIn{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes lumenOrbitOne{from{transform:rotate(-27deg)}to{transform:rotate(333deg)}}
+@keyframes lumenOrbitTwo{from{transform:rotate(42deg)}to{transform:rotate(402deg)}}
+@keyframes lumenOrbitThree{from{transform:rotate(55deg)}to{transform:rotate(415deg)}}
+@keyframes lumenCoreFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes lumenSparkPulse{0%,100%{opacity:.55;scale:.86}50%{opacity:1;scale:1.15}}
+.product-grid{display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 24px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a7b29b transparent;cursor:grab}
+.product-grid:active{cursor:grabbing}
+.product-grid::-webkit-scrollbar{height:5px}
+.product-grid::-webkit-scrollbar-track{background:rgba(50,65,50,.08);border-radius:20px}
+.product-grid::-webkit-scrollbar-thumb{background:#a7b29b;border-radius:20px}
+.product-card{flex:0 0 clamp(340px,43vw,520px);min-width:0;scroll-snap-align:start;transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s ease}
+.product-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(30,38,29,.09)}
+.motion-ready{opacity:0;transform:translate3d(0,34px,0);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.25,1)}
+.motion-ready.motion-in{opacity:1;transform:translate3d(0,0,0)}
+.innovation-art{animation:lumenArtDrift 9s ease-in-out infinite}
+.innovation-circle{transition:transform 1s cubic-bezier(.2,.75,.25,1)}
+.innovation-section.motion-ready .innovation-circle{transform:scale(.88) rotate(-12deg)}
+.innovation-section.motion-in .innovation-circle{transform:scale(1) rotate(0)}
+.journal-card{transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease}
+.journal-card:hover{transform:translateY(-8px)}
+.journal-art-orbit{animation:lumenOrbitOne 38s linear infinite}
+.closing-glow{animation:lumenGlowDrift 12s ease-in-out infinite alternate}
+@keyframes lumenArtDrift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
+@keyframes lumenGlowDrift{from{transform:translate3d(-3%,0,0) scale(.96)}to{transform:translate3d(3%,2%,0) scale(1.06)}}
+@media(max-width:1100px){
+  .product-card{flex-basis:clamp(320px,62vw,480px)}
+}
+@media(max-width:760px){
+  .product-grid{gap:16px;padding-bottom:19px;scroll-snap-type:x mandatory;cursor:auto}
+  .product-card{flex-basis:min(86vw,420px)}
+  .product-card:hover{transform:none;box-shadow:none}
+  .hero-art{translate:0 0}
+  .innovation-art{animation-duration:12s}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy,.orbit-one,.orbit-two,.orbit-three,.orbit-core,.orbit-spark,.innovation-art,.journal-art-orbit,.closing-glow{animation:none!important}
+  .motion-ready{opacity:1;transform:none;transition:none}
+  .product-card,.journal-card{transition:none}
+  .hero-art{translate:0 0;transition:none}
+}
