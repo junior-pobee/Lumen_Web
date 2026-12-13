@@ -62,3 +62,30 @@ if(heroArt&&window.matchMedia("(hover: hover) and (pointer: fine)").matches&&!wi
     heroArt.style.setProperty("--hero-shift-y","0px");
   });
 }
+
+const productRail=document.querySelector(".product-grid");
+if(productRail&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  let resumeAt=0;
+  let autoScrollTimer=null;
+  const pauseAutoScroll=()=>{
+    resumeAt=Date.now()+2000;
+  };
+  ["pointerdown","touchstart","wheel","keydown"].forEach(eventName=>{
+    productRail.addEventListener(eventName,pauseAutoScroll,{passive:true});
+  });
+  const moveRail=()=>{
+    if(Date.now()<resumeAt)return;
+    const cards=Array.from(productRail.querySelectorAll(".product-card"));
+    if(cards.length<2)return;
+    const maxScroll=productRail.scrollWidth-productRail.clientWidth;
+    if(maxScroll<=4)return;
+    const current=productRail.scrollLeft;
+    const nextCard=cards.find(card=>card.offsetLeft>current+8);
+    if(!nextCard||current>=maxScroll-8){
+      productRail.scrollTo({left:0,behavior:"smooth"});
+      return;
+    }
+    productRail.scrollTo({left:Math.min(nextCard.offsetLeft,maxScroll),behavior:"smooth"});
+  };
+  autoScrollTimer=window.setInterval(moveRail,3200);
+}
