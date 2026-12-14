@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=open-zip-edge-20261214">
+  <link rel="stylesheet" href="assets/css/style.css?v=real-open-zip-20261214">
   <link rel="icon" href="assets/lumen-mark.svg" type="image/svg+xml">
 </head>
 <body>
@@ -298,6 +298,41 @@
     </section>
 
     <section class="closing-section">
+      <div class="closing-zipper" aria-hidden="true">
+        <svg viewBox="0 0 900 100" preserveAspectRatio="none" role="presentation">
+          <defs>
+            <linearGradient id="zip-metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4f5e9"/>
+              <stop offset=".28" stop-color="#aeb9ae"/>
+              <stop offset=".58" stop-color="#69776d"/>
+              <stop offset="1" stop-color="#dce2d6"/>
+            </linearGradient>
+            <linearGradient id="zip-slider-metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f8f8ed"/>
+              <stop offset=".35" stop-color="#9da99e"/>
+              <stop offset=".72" stop-color="#59665d"/>
+              <stop offset="1" stop-color="#dfe5d9"/>
+            </linearGradient>
+            <pattern id="zip-teeth-row" width="24" height="18" patternUnits="userSpaceOnUse">
+              <rect class="zip-teeth" x="2" y="2" width="16" height="13" rx="2"/>
+              <path class="zip-tooth-highlight" d="M4 4h11"/>
+            </pattern>
+          </defs>
+          <path class="zip-tape" d="M0 25H900V44H0Z"/>
+          <path class="zip-tape" d="M0 56H900V75H0Z"/>
+          <path class="zip-stitch" d="M0 28H900M0 72H900"/>
+          <rect x="0" y="26" width="900" height="18" fill="url(#zip-teeth-row)"/>
+          <rect x="0" y="56" width="900" height="18" fill="url(#zip-teeth-row)"/>
+          <path d="M0 46H650M710 54H900" fill="none" stroke="#111a15" stroke-width="2" opacity=".65"/>
+          <g transform="translate(680 0)">
+            <path class="zip-slider" d="M-20 31  -10 20H10L20 31 14 67 7 77H-7L-14 67Z"/>
+            <path d="M-10 29H10L7 43H-7Z" fill="#dce3d8" opacity=".8"/>
+            <path d="M-8 52H8L5 66H-5Z" fill="#4b574f" opacity=".8"/>
+            <path d="M0 20V9C0 2 12 2 12 10V17" class="zip-pull"/>
+            <path d="M0 20V10C0 7 7 7 7 11V17" class="zip-pull-inner"/>
+          </g>
+        </svg>
+      </div>
       <div class="closing-glow"></div>
       <div class="closing-content">
         <div class="section-kicker section-kicker-light">Your next discovery starts here</div>
