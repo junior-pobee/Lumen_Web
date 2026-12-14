@@ -482,3 +482,7 @@ body{background:#f5f0e6}
   .closing-zipper .zip-tape{stroke-width:2}
   .closing-zipper .zip-pull{stroke-width:10}
 }
+
+.innovation-section{position:relative}
+.innovation-zipper{top:-43px}
+@media(max-width:760px){.innovation-zipper{top:-32px}}
