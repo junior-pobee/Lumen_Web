@@ -67,46 +67,58 @@ const productRail=document.querySelector(".product-grid");
 const productIndicator=document.querySelector(".product-scroll-indicator");
 if(productRail){
   const indicatorProgress=productIndicator?.querySelector(".scroll-indicator-progress");
-  let resumeAt=0;
-  let scrollTimer=null;
-  let interactionTimer=null;
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let autoTimer=null;
+  let resumeTimer=null;
+  let paused=false;
   const updateProductProgress=()=>{
     const maxScroll=Math.max(0,productRail.scrollWidth-productRail.clientWidth);
     const progress=maxScroll>0?Math.min(1,productRail.scrollLeft/maxScroll):0;
-    productRail.style.setProperty("--rail-progress",String(progress));
     if(indicatorProgress)indicatorProgress.style.transform="scaleX("+Math.max(.035,progress)+")";
     if(productIndicator)productIndicator.classList.toggle("is-at-end",progress>=.985);
   };
+  const clearAutoTimer=()=>{
+    if(autoTimer!==null)window.clearTimeout(autoTimer);
+    autoTimer=null;
+  };
+  const scheduleAuto=(delay=4600)=>{
+    clearAutoTimer();
+    if(reducedMotion||paused)return;
+    autoTimer=window.setTimeout(moveProductRail,delay);
+  };
   const pauseProductAutoScroll=()=>{
-    resumeAt=Date.now()+2000;
+    paused=true;
+    clearAutoTimer();
     if(productIndicator)productIndicator.classList.add("is-paused");
-    window.clearTimeout(interactionTimer);
-    interactionTimer=window.setTimeout(()=>{
+    if(resumeTimer!==null)window.clearTimeout(resumeTimer);
+    resumeTimer=window.setTimeout(()=>{
+      paused=false;
       if(productIndicator)productIndicator.classList.remove("is-paused");
+      scheduleAuto(3600);
     },2000);
   };
+  function moveProductRail(){
+    if(reducedMotion||paused)return;
+    const cards=Array.from(productRail.querySelectorAll(".product-card"));
+    const maxScroll=Math.max(0,productRail.scrollWidth-productRail.clientWidth);
+    if(cards.length<2||maxScroll<=4)return;
+    const railBounds=productRail.getBoundingClientRect();
+    const nextCard=cards.find(card=>card.getBoundingClientRect().left>railBounds.left+18);
+    if(!nextCard||productRail.scrollLeft>=maxScroll-12){
+      productRail.scrollTo({left:0,behavior:"smooth"});
+    }else{
+      const cardBounds=nextCard.getBoundingClientRect();
+      const target=Math.min(productRail.scrollLeft+cardBounds.left-railBounds.left,maxScroll);
+      productRail.scrollTo({left:target,behavior:"smooth"});
+    }
+    scheduleAuto(5200);
+  }
   ["pointerdown","touchstart","wheel","keydown"].forEach(eventName=>{
     productRail.addEventListener(eventName,pauseProductAutoScroll,{passive:true});
   });
+  productRail.addEventListener("pointerenter",pauseProductAutoScroll,{passive:true});
   productRail.addEventListener("scroll",updateProductProgress,{passive:true});
-  window.addEventListener("resize",updateProductProgress);
-  const moveProductRail=()=>{
-    if(reducedMotion||Date.now()<resumeAt)return;
-    const cards=Array.from(productRail.querySelectorAll(".product-card"));
-    if(cards.length<2)return;
-    const railBounds=productRail.getBoundingClientRect();
-    const nextCard=cards.find(card=>card.getBoundingClientRect().left>railBounds.left+18);
-    const maxScroll=Math.max(0,productRail.scrollWidth-productRail.clientWidth);
-    if(maxScroll<=4)return;
-    if(!nextCard||productRail.scrollLeft>=maxScroll-12){
-      productRail.scrollTo({left:0,behavior:"smooth"});
-      return;
-    }
-    const cardBounds=nextCard.getBoundingClientRect();
-    const target=productRail.scrollLeft+(cardBounds.left-railBounds.left);
-    productRail.scrollTo({left:Math.min(target,maxScroll),behavior:"smooth"});
-  };
+  window.addEventListener("resize",updateProductProgress,{passive:true});
   updateProductProgress();
-  if(!reducedMotion)scrollTimer=window.setInterval(moveProductRail,2600);
+  scheduleAuto(5200);
 }
