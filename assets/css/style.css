@@ -466,7 +466,19 @@ body{background:#f5f0e6}
 
 @media(min-width:1101px){.hero{padding-top:126px;padding-bottom:74px}.hero-copy{width:min(42%,610px);max-width:610px;flex:0 1 42%;margin-top:30px}.hero h1{font-size:clamp(48px,4.35vw,74px);line-height:1.06}.hero-art.device-showcase{width:min(52vw,760px);height:min(610px,78vh);right:-1%;top:50%;opacity:1}.device-tablet{left:2%;width:34%;height:56%;bottom:8%}}
 
-
-.closing-section{padding-top:109px}
-.closing-section:before{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:25px;pointer-events:none;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) 0 0/22px 22px,linear-gradient(225deg,var(--paper) 25%,transparent 25%) 0 0/22px 22px}
-@media(max-width:760px){.closing-section{padding-top:98px}.closing-section:before{height:19px;background-size:17px 19px}}
+.closing-section{padding-top:112px}
+.closing-zipper{position:absolute;z-index:2;top:-43px;left:0;width:100%;height:88px;overflow:visible;pointer-events:none}
+.closing-zipper svg{display:block;width:100%;height:100%;overflow:visible}
+.closing-zipper .zip-tape{fill:#343e35;stroke:#202b23;stroke-width:1.5}
+.closing-zipper .zip-stitch{fill:none;stroke:#a7b39f;stroke-width:1;stroke-dasharray:3 5;opacity:.75}
+.closing-zipper .zip-teeth{fill:url(#zip-metal);stroke:#657269;stroke-width:.8}
+.closing-zipper .zip-tooth-highlight{fill:none;stroke:#f2f4e9;stroke-width:1;opacity:.8}
+.closing-zipper .zip-slider{fill:url(#zip-slider-metal);stroke:#59645d;stroke-width:1.5}
+.closing-zipper .zip-pull{fill:none;stroke:#aeb9ad;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.closing-zipper .zip-pull-inner{fill:none;stroke:#59645d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){
+  .closing-section{padding-top:101px}
+  .closing-zipper{top:-32px;height:66px}
+  .closing-zipper .zip-tape{stroke-width:2}
+  .closing-zipper .zip-pull{stroke-width:10}
+}
