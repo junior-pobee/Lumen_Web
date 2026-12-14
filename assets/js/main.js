@@ -17,7 +17,7 @@ if(menuButton&&mobileMenu){
 }
 const year=document.querySelector("#year");
 if(year)year.textContent=String(new Date().getFullYear());
-const revealTargets=document.querySelectorAll(".product-card,.journal-card,.intro-content,.section-heading,.innovation-copy,.closing-content,.footer-column,.motion-heading,.motion-panel,.stage-core,.stage-note,.motion-bottomline,.innovation-art,.intro-rule");
+const revealTargets=document.querySelectorAll(".product-card,.journal-card,.intro-content,.section-heading,.innovation-copy,.closing-content,.footer-column,.motion-heading,.motion-panel,.motion-bottomline,.innovation-art,.intro-rule");
 revealTargets.forEach(element=>element.classList.add("reveal"));
 if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{
