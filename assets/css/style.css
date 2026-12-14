@@ -1148,3 +1148,73 @@ button,a{touch-action:manipulation}
     padding-bottom:455px;
   }
 }
+
+
+.hero-art.lumen-screen-collage{position:absolute;z-index:2;right:1.5%;top:50%;width:min(59vw,820px);height:min(650px,78vh);min-height:450px;transform:translateY(-50%);display:block;overflow:visible;perspective:1300px;pointer-events:none;opacity:1}
+.collage-glow{position:absolute;inset:12% 7% 9% 8%;border-radius:50%;background:radial-gradient(ellipse,rgba(178,210,132,.2),rgba(178,210,132,0) 70%);filter:blur(18px)}
+.collage-main-screen{position:absolute;z-index:2;left:13%;top:9%;width:72%;height:67%;padding:11px 12px 10px;border:1px solid rgba(255,255,255,.82);border-radius:13px;background:linear-gradient(145deg,#f4f6f1,#87948a 48%,#dce3da);box-shadow:0 28px 65px rgba(0,0,0,.34),inset 0 1px 1px #fff;transform:rotateY(-9deg) rotateX(2deg);transform-style:preserve-3d}
+.collage-window-bar{height:11%;min-height:23px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2%;border-radius:5px 5px 0 0;background:#fbfcf8;color:#344337}
+.collage-brand{display:flex;align-items:center;gap:6px;font-size:clamp(7px,.75vw,10px);font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.collage-brand i{font-style:normal;color:#75965f;font-size:15px}
+.collage-window-nav{font-size:clamp(5px,.58vw,8px);letter-spacing:.09em;color:#788477;white-space:nowrap}
+.collage-avatar{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#dce9d3;color:#496442;font-size:9px;font-weight:800}
+.collage-main-layout{height:79%;display:grid;grid-template-columns:22% 1fr;background:#f9faf6;overflow:hidden}
+.collage-sidebar{position:relative;display:flex;flex-direction:column;gap:8%;padding:8% 6%;background:#f0f3ec;color:#738072;font-size:clamp(5px,.57vw,8px)}
+.collage-sidebar>b{font-size:clamp(5px,.53vw,7px);letter-spacing:.13em;color:#9aa597;margin-bottom:4%}
+.collage-sidebar>span{white-space:nowrap}
+.collage-sidebar>span.is-active{padding:7px 5px;border-radius:4px;background:#e0ead8;color:#456440;font-weight:700}
+.collage-sidebar-foot{position:absolute;bottom:7%;left:6%;font-size:clamp(4px,.43vw,6px);letter-spacing:.1em;color:#a0ab9a;white-space:nowrap}
+.collage-dashboard{min-width:0;padding:5% 5% 3%;display:grid;grid-template-columns:.9fr 1.1fr;gap:4%;align-items:center}
+.collage-welcome{display:flex;flex-direction:column;gap:8px;min-width:0}
+.collage-welcome>span{font-size:clamp(5px,.55vw,8px);font-weight:800;letter-spacing:.14em;color:#81927c}
+.collage-welcome>strong{font-family:"Manrope",sans-serif;font-size:clamp(16px,2.1vw,30px);line-height:1.04;letter-spacing:-.07em;color:#293a2d}
+.collage-welcome>strong em{font-style:normal;color:#7b9b63}
+.collage-welcome>small{font-size:clamp(6px,.65vw,9px);line-height:1.5;color:#899487}
+.collage-app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.collage-app{min-width:0;min-height:58px;padding:8px 7px;border:1px solid #e5eae1;border-radius:5px;background:#fff;display:grid;grid-template-columns:20px 1fr;align-content:center;align-items:center;column-gap:6px;box-shadow:0 4px 12px rgba(47,67,43,.04)}
+.collage-app>i{grid-row:span 2;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;background:#e5efdf;color:#52744b;font-style:normal;font-size:11px}
+.collage-app>b{font-size:clamp(6px,.63vw,9px);color:#3c4b3e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collage-app>small{font-size:clamp(5px,.48vw,7px);color:#929d8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-play>i{background:#e8e4f0;color:#6d5f88}.app-forms>i{background:#e5e9f4;color:#65769b}.app-weather>i{background:#f3edda;color:#a38b50}.app-maps>i{background:#e0ece8;color:#5b8275}
+.collage-main-foot{height:10%;display:flex;align-items:center;justify-content:space-between;padding:0 3%;background:#f9faf6;color:#9aa596;font-size:clamp(4px,.48vw,7px);font-weight:700;letter-spacing:.1em}
+.collage-main-foot span:last-child{color:#638257}
+.collage-card{position:absolute;z-index:4;border:1px solid rgba(255,255,255,.9);border-radius:9px;background:linear-gradient(145deg,#fff,#f1f4ed);box-shadow:0 20px 42px rgba(0,0,0,.25),0 2px 5px rgba(0,0,0,.08);color:#3c4a3d}
+.collage-analytics{left:2%;bottom:9%;width:38%;height:29%;padding:12px 14px;transform:rotate(-3deg);animation:collageFloat 7s ease-in-out infinite}
+.collage-card-head{display:flex;justify-content:space-between;align-items:center;color:#899587;font-size:clamp(5px,.52vw,7px);font-weight:800;letter-spacing:.12em}
+.collage-card-head i{font-style:normal;letter-spacing:2px}
+.collage-analytics-title{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:clamp(8px,.9vw,12px);font-weight:700}
+.collage-analytics-title b{color:#789b63}
+.collage-chart{height:34%;display:flex;align-items:flex-end;gap:4px;margin-top:8px;border-bottom:1px solid #dfe7db;background:repeating-linear-gradient(to bottom,transparent 0,transparent 13px,#edf1e9 14px)}
+.collage-chart i{flex:1;height:var(--bar,45%);border-radius:3px 3px 0 0;background:linear-gradient(180deg,#9fc38a,#6f9861)}
+.collage-chart i:nth-child(3n){--bar:70%}.collage-chart i:nth-child(3n + 1){--bar:42%}.collage-chart i:nth-child(3n + 2){--bar:58%}.collage-chart i:nth-child(5){--bar:90%}.collage-chart i:nth-child(9){--bar:82%}
+.collage-chart-foot{display:flex;justify-content:space-between;margin-top:7px;font-size:clamp(5px,.48vw,7px);color:#9aa596}
+.collage-chart-foot strong{color:#68835e}
+.collage-activity{right:0;bottom:8%;width:35%;height:34%;padding:12px 13px;transform:rotate(2deg);animation:collageFloat 8s ease-in-out infinite reverse}
+.collage-profile{display:flex;align-items:center;gap:8px;margin:11px 0 8px;padding-bottom:8px;border-bottom:1px solid #e9eee5}
+.collage-profile-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;background:#e3eddc;color:#628256;font-size:17px}
+.collage-profile b,.collage-profile small,.collage-activity-row b,.collage-activity-row small{display:block}
+.collage-profile b{font-size:clamp(6px,.65vw,9px);color:#405141}
+.collage-profile small{margin-top:3px;font-size:clamp(5px,.48vw,7px);color:#98a295}
+.collage-activity-row{display:flex;align-items:center;gap:7px;margin-top:7px}
+.collage-activity-row>i{width:19px;height:19px;display:grid;place-items:center;border-radius:5px;background:#edf2e9;color:#6b8b5d;font-style:normal;font-size:9px}
+.collage-activity-row>span{min-width:0;flex:1}
+.collage-activity-row b{font-size:clamp(6px,.58vw,8px);color:#526150}
+.collage-activity-row small{font-size:clamp(5px,.45vw,6px);color:#9aa596;margin-top:2px}
+.collage-activity-row>strong{font-size:10px;color:#819c72}
+.collage-mini-card{position:absolute;z-index:5;right:15%;top:0;width:27%;min-height:48px;display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(255,255,255,.8);border-radius:8px;background:rgba(249,251,245,.96);box-shadow:0 13px 28px rgba(0,0,0,.18);transform:rotate(2deg)}
+.collage-mini-card>span{width:25px;height:25px;display:grid;place-items:center;border-radius:6px;background:#e3eddc;color:#648858}
+.collage-mini-card b,.collage-mini-card small{display:block}
+.collage-mini-card b{font-size:clamp(5px,.55vw,8px);letter-spacing:.08em;color:#52634e}
+.collage-mini-card small{margin-top:3px;font-size:clamp(5px,.48vw,7px);color:#929e8c}
+.collage-spark{position:absolute;color:#c7e59f;font-size:19px}
+.collage-spark-one{right:7%;top:12%;animation:collageSpark 5s ease-in-out infinite}
+.collage-spark-two{left:9%;top:20%;font-size:14px;animation:collageSpark 6s ease-in-out infinite reverse}
+.collage-caption{position:absolute;right:8%;bottom:0;color:#9aaa94;font-size:8px;letter-spacing:.2em}
+@keyframes collageFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes collageSpark{0%,100%{translate:0 0;opacity:.65}50%{translate:0 -8px;opacity:1}}
+@media(max-width:1100px) and (min-width:761px){.hero-art.lumen-screen-collage{right:-3%;width:61vw;height:570px}.collage-main-screen{left:12%;width:75%}.collage-analytics{left:0;width:39%}.collage-activity{right:-1%;width:36%}}
+@media(max-width:900px) and (min-width:761px){.hero-copy{max-width:43%;width:43%}.hero h1{font-size:clamp(42px,5vw,62px)}.hero-art.lumen-screen-collage{right:-7%;width:64vw;opacity:1}}
+@media(max-width:760px){.hero{min-height:900px;padding-bottom:455px}.hero-copy{max-width:100%;width:100%}.hero-art.lumen-screen-collage{width:min(620px,116vw);height:410px;min-height:0;right:50%;top:auto;bottom:22px;transform:translateX(50%);opacity:1}.collage-main-screen{left:12%;top:8%;width:76%;height:65%;padding:7px;border-radius:9px}.collage-analytics{left:1%;bottom:9%;width:39%;height:27%;padding:8px 9px}.collage-activity{right:0;bottom:7%;width:37%;height:31%;padding:8px 9px}.collage-mini-card{right:13%;top:0;width:30%;min-height:38px;padding:6px}.collage-caption{right:14%;bottom:0;font-size:6px}.collage-app{min-height:44px;padding:5px}.collage-app>i{width:16px;height:16px}.collage-app-grid{gap:5px}.collage-dashboard{gap:3%;padding:4%}.collage-sidebar{gap:7%;padding:7% 5%}.collage-profile{margin:7px 0 5px;padding-bottom:5px}.collage-profile-mark{width:23px;height:23px}.collage-analytics-title{margin-top:7px}.collage-chart{margin-top:5px}.collage-card-head{font-size:6px}}
+@media(max-width:430px){.hero{min-height:900px;padding-bottom:425px}.hero-art.lumen-screen-collage{width:116vw;height:350px;bottom:28px}.collage-main-screen{left:10%;top:10%;width:80%;height:64%;padding:6px}.collage-analytics{left:0;bottom:10%;width:40%;height:27%;padding:7px}.collage-activity{right:0;bottom:8%;width:39%;height:30%;padding:7px}.collage-mini-card{right:12%;width:31%;min-height:34px}.collage-window-nav{display:none}.collage-sidebar{gap:7%;font-size:6px}.collage-welcome>strong{font-size:clamp(14px,4vw,19px)}.collage-app{grid-template-columns:16px 1fr;min-height:39px;padding:4px}.collage-app>b{font-size:6px}.collage-app>small{font-size:5px}.collage-caption{font-size:5px}.collage-activity-row{gap:4px;margin-top:5px}.collage-activity-row>i{width:16px;height:16px}.collage-profile b{font-size:6px}.collage-profile small{font-size:5px}}
+@media(max-width:360px){.hero{padding-bottom:400px}.hero-art.lumen-screen-collage{width:120vw;height:320px;bottom:25px}.collage-main-screen{left:9%;width:82%;height:65%}.collage-analytics{width:42%;height:26%}.collage-activity{width:40%;height:29%}.collage-mini-card{width:33%;right:10%}.collage-welcome>strong{font-size:14px}.collage-app{min-height:35px}.collage-sidebar{font-size:5px}}
+@media(prefers-reduced-motion:reduce){.collage-analytics,.collage-activity,.collage-spark{animation:none!important}}
