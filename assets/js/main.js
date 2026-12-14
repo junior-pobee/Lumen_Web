@@ -63,66 +63,96 @@ if(heroArt&&window.matchMedia("(hover: hover) and (pointer: fine)").matches&&!wi
   });
 }
 
-const productRail=document.querySelector(".product-grid");
-const productIndicator=document.querySelector(".product-scroll-indicator");
-if(productRail){
-  const indicatorProgress=productIndicator?.querySelector(".scroll-indicator-progress");
+const featureRail=document.querySelector(".feature-rail");
+if(featureRail){
+  const featureSlides=Array.from(featureRail.querySelectorAll(".feature-slide"));
+  const previousButton=document.querySelector(".feature-prev");
+  const nextButton=document.querySelector(".feature-next");
+  const countLabel=document.querySelector(".feature-count");
+  const progressFill=document.querySelector(".feature-progress span");
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeIndex=0;
   let autoTimer=null;
   let resumeTimer=null;
+  let interactionTimer=null;
   let paused=false;
-  const updateProductProgress=()=>{
-    const maxScroll=Math.max(0,productRail.scrollWidth-productRail.clientWidth);
-    const progress=maxScroll>0?Math.min(1,productRail.scrollLeft/maxScroll):0;
-    if(indicatorProgress)indicatorProgress.style.transform="scaleX("+Math.max(.035,progress)+")";
-    if(productIndicator)productIndicator.classList.toggle("is-at-end",progress>=.985);
+  let pointerInside=false;
+  const clampIndex=index=>Math.max(0,Math.min(featureSlides.length-1,index));
+  const updateCarousel=()=>{
+    const railBounds=featureRail.getBoundingClientRect();
+    let nearest=0;
+    let distance=Infinity;
+    featureSlides.forEach((slide,index)=>{
+      const current=Math.abs(slide.getBoundingClientRect().left-railBounds.left);
+      if(current<distance){distance=current;nearest=index;}
+    });
+    activeIndex=nearest;
+    if(countLabel)countLabel.textContent=String(activeIndex+1).padStart(2,"0")+" — "+String(featureSlides.length).padStart(2,"0");
+    if(progressFill)progressFill.style.width=((activeIndex+1)/featureSlides.length*100)+"%";
   };
-  const clearAutoTimer=()=>{
+  const clearAuto=()=>{
     if(autoTimer!==null)window.clearTimeout(autoTimer);
     autoTimer=null;
   };
-  const scheduleAuto=(delay=4600)=>{
-    clearAutoTimer();
-    if(reducedMotion||paused)return;
-    autoTimer=window.setTimeout(moveProductRail,delay);
+  const scheduleAuto=(delay=5200)=>{
+    clearAuto();
+    if(reducedMotion||paused||pointerInside)return;
+    autoTimer=window.setTimeout(()=>{
+      const next=activeIndex>=featureSlides.length-1?0:activeIndex+1;
+      goToFeature(next,"auto");
+    },delay);
   };
-  const pauseProductAutoScroll=()=>{
+  const goToFeature=(index,source="manual")=>{
+    const target=clampIndex(index);
+    const slide=featureSlides[target];
+    const railBounds=featureRail.getBoundingClientRect();
+    const slideBounds=slide.getBoundingClientRect();
+    featureRail.scrollTo({left:featureRail.scrollLeft+slideBounds.left-railBounds.left,behavior:reducedMotion?"auto":"smooth"});
+    activeIndex=target;
+    if(source==="manual")pauseForInteraction();
+    updateCarousel();
+    scheduleAuto(source==="auto"?5800:5800);
+  };
+  const pauseForInteraction=()=>{
     paused=true;
-    clearAutoTimer();
-    if(productIndicator)productIndicator.classList.add("is-paused");
+    clearAuto();
     if(resumeTimer!==null)window.clearTimeout(resumeTimer);
-    resumeTimer=window.setTimeout(()=>{
-      paused=false;
-      if(productIndicator)productIndicator.classList.remove("is-paused");
-      scheduleAuto(3600);
-    },2000);
+    if(interactionTimer!==null)window.clearTimeout(interactionTimer);
+    interactionTimer=window.setTimeout(()=>{
+      if(!pointerInside){
+        paused=false;
+        scheduleAuto(900);
+      }
+    },5000);
   };
-  function moveProductRail(){
-    if(reducedMotion||paused)return;
-    const cards=Array.from(productRail.querySelectorAll(".product-card"));
-    const maxScroll=Math.max(0,productRail.scrollWidth-productRail.clientWidth);
-    if(cards.length<2||maxScroll<=4)return;
-    const railBounds=productRail.getBoundingClientRect();
-    const nextCard=cards.find(card=>card.getBoundingClientRect().left>railBounds.left+18);
-    if(!nextCard||productRail.scrollLeft>=maxScroll-12){
-      productRail.scrollTo({left:0,behavior:"smooth"});
-    }else{
-      const cardBounds=nextCard.getBoundingClientRect();
-      const target=Math.min(productRail.scrollLeft+cardBounds.left-railBounds.left,maxScroll);
-      productRail.scrollTo({left:target,behavior:"smooth"});
-    }
-    scheduleAuto(5200);
-  }
-  ["pointerdown","touchstart","wheel","keydown"].forEach(eventName=>{
-    productRail.addEventListener(eventName,pauseProductAutoScroll,{passive:true});
+  previousButton?.addEventListener("click",()=>goToFeature(activeIndex<=0?featureSlides.length-1:activeIndex-1));
+  nextButton?.addEventListener("click",()=>goToFeature(activeIndex>=featureSlides.length-1?0:activeIndex+1));
+  featureRail.addEventListener("scroll",()=>{
+    updateCarousel();
+    if(!paused&& !pointerInside)scheduleAuto(6000);
+  },{passive:true});
+  featureRail.addEventListener("pointerdown",pauseForInteraction,{passive:true});
+  featureRail.addEventListener("touchstart",pauseForInteraction,{passive:true});
+  featureRail.addEventListener("wheel",pauseForInteraction,{passive:true});
+  featureRail.addEventListener("keydown",pauseForInteraction);
+  featureRail.addEventListener("pointerenter",()=>{
+    pointerInside=true;
+    paused=true;
+    clearAuto();
+    if(interactionTimer!==null)window.clearTimeout(interactionTimer);
   });
-  productRail.addEventListener("pointerenter",pauseProductAutoScroll,{passive:true});
-  productRail.addEventListener("scroll",updateProductProgress,{passive:true});
-  window.addEventListener("resize",updateProductProgress,{passive:true});
-  updateProductProgress();
+  featureRail.addEventListener("pointerleave",()=>{
+    pointerInside=false;
+    if(interactionTimer!==null)window.clearTimeout(interactionTimer);
+    interactionTimer=window.setTimeout(()=>{
+      paused=false;
+      scheduleAuto(1200);
+    },5000);
+  });
+  window.addEventListener("resize",updateCarousel,{passive:true});
+  updateCarousel();
   scheduleAuto(5200);
 }
-
 const motionStage=document.querySelector("[data-motion-stage]");
 if(motionStage&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
   motionStage.addEventListener("pointermove",event=>{
