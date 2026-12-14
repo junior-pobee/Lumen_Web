@@ -1091,7 +1091,7 @@ button,a{touch-action:manipulation}
       "about intro"
       "connected connected";
     align-items:start;
-    column-gap:clamp(18px,5vw,30px);
+    column-gap:clamp(28px,6vw,42px);
     row-gap:30px;
     padding-bottom:34px;
   }
@@ -1122,7 +1122,7 @@ button,a{touch-action:manipulation}
   .footer-signature{display:none}
 }
 @media(max-width:390px){
-  .footer-main{column-gap:14px;row-gap:26px}
+  .footer-main{column-gap:21px;row-gap:26px}
   .footer-brand-copy>p{font-size:13px}
   .footer-email{font-size:13px}
   .footer-column>a{font-size:12px}
