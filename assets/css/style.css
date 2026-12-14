@@ -939,3 +939,8 @@ body{background:#f5f0e6}
 @media(prefers-reduced-motion:reduce){
   .innovation-art *{animation:none!important}
 }
+
+.innovation-circle{border-color:#111!important;border-width:1.5px}
+.innovation-circle.circle-medium{border-style:dashed;border-color:#111!important}
+.innovation-circle.circle-small{border-color:#111!important}
+.innovation-star,.innovation-cross{-webkit-text-stroke:.7px #111;text-shadow:0 0 18px rgba(0,0,0,.12)}
