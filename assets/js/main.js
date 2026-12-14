@@ -156,7 +156,9 @@ if(featureRail){
   const goFeature=index=>{
     if(!featureSlides.length)return;
     const target=(index+featureSlides.length)%featureSlides.length;
-    featureRail.scrollTo({left:featureSlides[target].offsetLeft-featureRail.offsetLeft+featureRail.scrollLeft,behavior:reduceFeatureMotion?"auto":"smooth"});
+    const railBox=featureRail.getBoundingClientRect();
+    const slideBox=featureSlides[target].getBoundingClientRect();
+    featureRail.scrollTo({left:featureRail.scrollLeft+slideBox.left-railBox.left,behavior:reduceFeatureMotion?"auto":"smooth"});
     featureIndex=target;
     updateFeatureRail();
     scheduleFeature();
@@ -167,10 +169,20 @@ if(featureRail){
     if(featureResume!==null)window.clearTimeout(featureResume);
     featureResume=window.setTimeout(()=>{featurePaused=false;scheduleFeature();},3500);
   };
+  const pauseForHover=()=>{
+    featurePaused=true;
+    stopFeatureTimer();
+    if(featureResume!==null)window.clearTimeout(featureResume);
+  };
+  const resumeAfterHover=()=>{
+    if(featureResume!==null)window.clearTimeout(featureResume);
+    featureResume=window.setTimeout(()=>{featurePaused=false;scheduleFeature();},1200);
+  };
   previousFeature?.addEventListener("click",()=>{pauseFeature();goFeature(featureIndex-1);});
   nextFeature?.addEventListener("click",()=>{pauseFeature();goFeature(featureIndex+1);});
   ["pointerdown","touchstart","wheel","keydown"].forEach(name=>featureRail.addEventListener(name,pauseFeature,{passive:true}));
-  featureRail.addEventListener("pointerenter",pauseFeature,{passive:true});
+  featureRail.addEventListener("pointerenter",pauseForHover,{passive:true});
+  featureRail.addEventListener("pointerleave",resumeAfterHover,{passive:true});
   featureRail.addEventListener("scroll",updateFeatureRail,{passive:true});
   window.addEventListener("resize",updateFeatureRail,{passive:true});
   updateFeatureRail();
