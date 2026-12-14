@@ -17,7 +17,7 @@ if(menuButton&&mobileMenu){
 }
 const year=document.querySelector("#year");
 if(year)year.textContent=String(new Date().getFullYear());
-const revealTargets=document.querySelectorAll(".product-card,.journal-card,.intro-content,.section-heading,.innovation-copy,.closing-content,.footer-column");
+const revealTargets=document.querySelectorAll(".product-card,.journal-card,.intro-content,.section-heading,.innovation-copy,.closing-content,.footer-column,.motion-heading,.motion-panel,.stage-core,.stage-note,.motion-bottomline,.innovation-art,.intro-rule");
 revealTargets.forEach(element=>element.classList.add("reveal"));
 if("IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{
@@ -33,7 +33,7 @@ if("IntersectionObserver" in window){
   revealTargets.forEach(element=>element.classList.add("is-visible"));
 }
 
-const motionSections=document.querySelectorAll(".intro-section,.products-section,.innovation-section,.journal-section,.closing-section");
+const motionSections=document.querySelectorAll(".intro-section,.products-section,.innovation-section,.ecosystem-motion,.journal-section,.closing-section");
 motionSections.forEach(section=>section.classList.add("motion-ready"));
 if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
   const sectionObserver=new IntersectionObserver(entries=>{
@@ -123,68 +123,17 @@ if(productRail){
   scheduleAuto(5200);
 }
 
-const featureRail=document.querySelector(".feature-rail");
-if(featureRail){
-  const featureSlides=Array.from(featureRail.querySelectorAll(".feature-slide"));
-  const featureProgress=document.querySelector(".feature-progress span");
-  const featureCount=document.querySelector(".feature-count");
-  const previousFeature=document.querySelector(".feature-prev");
-  const nextFeature=document.querySelector(".feature-next");
-  const reduceFeatureMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let featureIndex=0;
-  let featureTimer=null;
-  let featureResume=null;
-  let featurePaused=false;
-  const updateFeatureRail=()=>{
-    const railBox=featureRail.getBoundingClientRect();
-    let nearest=0;
-    let distance=Infinity;
-    featureSlides.forEach((slide,index)=>{
-      const value=Math.abs(slide.getBoundingClientRect().left-railBox.left);
-      if(value<distance){distance=value;nearest=index;}
-    });
-    featureIndex=nearest;
-    if(featureProgress)featureProgress.style.width=((nearest+1)/featureSlides.length*100)+"%";
-    if(featureCount)featureCount.textContent=String(nearest+1).padStart(2,"0")+" — "+String(featureSlides.length).padStart(2,"0");
-  };
-  const stopFeatureTimer=()=>{if(featureTimer!==null)window.clearTimeout(featureTimer);featureTimer=null;};
-  const scheduleFeature=()=>{
-    stopFeatureTimer();
-    if(reduceFeatureMotion||featurePaused)return;
-    featureTimer=window.setTimeout(()=>goFeature(featureIndex+1),6200);
-  };
-  const goFeature=index=>{
-    if(!featureSlides.length)return;
-    const target=(index+featureSlides.length)%featureSlides.length;
-    const railBox=featureRail.getBoundingClientRect();
-    const slideBox=featureSlides[target].getBoundingClientRect();
-    featureRail.scrollTo({left:featureRail.scrollLeft+slideBox.left-railBox.left,behavior:reduceFeatureMotion?"auto":"smooth"});
-    featureIndex=target;
-    updateFeatureRail();
-    scheduleFeature();
-  };
-  const pauseFeature=()=>{
-    featurePaused=true;
-    stopFeatureTimer();
-    if(featureResume!==null)window.clearTimeout(featureResume);
-    featureResume=window.setTimeout(()=>{featurePaused=false;scheduleFeature();},3500);
-  };
-  const pauseForHover=()=>{
-    featurePaused=true;
-    stopFeatureTimer();
-    if(featureResume!==null)window.clearTimeout(featureResume);
-  };
-  const resumeAfterHover=()=>{
-    if(featureResume!==null)window.clearTimeout(featureResume);
-    featureResume=window.setTimeout(()=>{featurePaused=false;scheduleFeature();},1200);
-  };
-  previousFeature?.addEventListener("click",()=>{pauseFeature();goFeature(featureIndex-1);});
-  nextFeature?.addEventListener("click",()=>{pauseFeature();goFeature(featureIndex+1);});
-  ["pointerdown","touchstart","wheel","keydown"].forEach(name=>featureRail.addEventListener(name,pauseFeature,{passive:true}));
-  featureRail.addEventListener("pointerenter",pauseForHover,{passive:true});
-  featureRail.addEventListener("pointerleave",resumeAfterHover,{passive:true});
-  featureRail.addEventListener("scroll",updateFeatureRail,{passive:true});
-  window.addEventListener("resize",updateFeatureRail,{passive:true});
-  updateFeatureRail();
-  scheduleFeature();
+const motionStage=document.querySelector("[data-motion-stage]");
+if(motionStage&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+  motionStage.addEventListener("pointermove",event=>{
+    const bounds=motionStage.getBoundingClientRect();
+    const x=(event.clientX-bounds.left)/bounds.width-.5;
+    const y=(event.clientY-bounds.top)/bounds.height-.5;
+    motionStage.style.setProperty("--pointer-x",String(x));
+    motionStage.style.setProperty("--pointer-y",String(y));
+  });
+  motionStage.addEventListener("pointerleave",()=>{
+    motionStage.style.setProperty("--pointer-x","0");
+    motionStage.style.setProperty("--pointer-y","0");
+  });
 }
