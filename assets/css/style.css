@@ -463,3 +463,5 @@ body{background:#f5f0e6}
   .hero h1{font-size:36px}
   .hero-actions{flex-direction:column;align-items:flex-start}
 }
+
+@media(min-width:1101px){.hero{padding-top:126px;padding-bottom:74px}.hero-copy{width:min(42%,610px);max-width:610px;flex:0 1 42%;margin-top:30px}.hero h1{font-size:clamp(48px,4.35vw,74px);line-height:1.06}.hero-art.device-showcase{width:min(52vw,760px);height:min(610px,78vh);right:-1%;top:50%;opacity:1}.device-tablet{left:2%;width:34%;height:56%;bottom:8%}}
