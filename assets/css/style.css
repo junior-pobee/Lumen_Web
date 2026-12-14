@@ -910,3 +910,32 @@ body{background:#f5f0e6}
 @media(prefers-reduced-motion:reduce){
   .gallery-hub-orbit,.gallery-hub-core,.gallery-float-tile,.gallery-form-sheet,.gallery-response-chip,.gallery-forms-spark,.gallery-play-backdrop,.gallery-play-ring,.gallery-play-frame,.gallery-play-sun,.gallery-play-timeline i,.gallery-play-bubble,.gallery-map-grid,.gallery-map-route,.gallery-map-pin,.gallery-weather-orb{animation:none!important}
 }
+
+.innovation-section{position:relative;isolation:isolate;background:linear-gradient(118deg,#eaf5e5 0%,#d9edcf 48%,#e7f3e1 100%);color:#1d3021}
+.innovation-section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 18%,rgba(255,255,255,.78),transparent 38%),radial-gradient(ellipse at 8% 92%,rgba(177,213,160,.34),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.16),transparent 22%,transparent 78%,rgba(255,255,255,.22))}
+.innovation-inner{position:relative;z-index:1}
+.innovation-copy h2{font-family:"Manrope",var(--display);font-weight:800;letter-spacing:-.075em;color:#1c3020;text-wrap:balance}
+.innovation-copy h2 span{color:#4d7942}
+.innovation-copy p{color:#4f6250;font-size:14px;line-height:1.85}
+.section-kicker-light{color:#55764d}
+.button-outline-light{border:1px solid rgba(42,76,39,.34);background:#294a2b;color:#fff;font-weight:700;box-shadow:0 10px 24px rgba(46,83,42,.14)}
+.button-outline-light:hover{background:#1e3a22;box-shadow:0 14px 30px rgba(46,83,42,.2);transform:translateY(-2px)}
+.innovation-art{filter:drop-shadow(0 15px 35px rgba(58,91,48,.08))}
+.innovation-circle{border-color:rgba(67,107,57,.28)}
+.circle-medium{border-color:rgba(67,107,57,.4)}
+.circle-small{border-color:rgba(76,126,61,.72);box-shadow:0 0 55px rgba(87,135,69,.16)}
+.innovation-star{color:#527e43;text-shadow:0 0 30px rgba(102,151,79,.25)}
+.innovation-cross{color:#648e55}
+.innovation-caption{color:#607b59}
+@media(max-width:700px){
+  .innovation-inner{grid-template-columns:1fr;gap:22px;padding-top:66px;padding-bottom:58px}
+  .innovation-copy h2{font-size:clamp(40px,10vw,60px);letter-spacing:-.07em}
+  .innovation-copy p{font-size:13px;max-width:100%}
+  .innovation-art{height:255px}
+  .circle-large{width:220px;height:220px}
+  .circle-medium{width:165px;height:165px}
+  .circle-small{width:96px;height:96px}
+}
+@media(prefers-reduced-motion:reduce){
+  .innovation-art *{animation:none!important}
+}
